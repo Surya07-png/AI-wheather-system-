@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CivicPulse — Urban Waste &amp; Monsoon Flood Early Warning</title>
+  <meta name="description" content="CivicPulse is a city portal for reporting urban waste and drainage issues and receiving AI-powered monsoon flood early warnings for Mangaluru.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" id="inter-font">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+  <video id="vid" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="poster.jpg"></video>
+  <div id="shade" aria-hidden="true"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div id="app"></div>
+  <div id="modal-root" aria-live="polite"></div>
+  <div id="tt" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

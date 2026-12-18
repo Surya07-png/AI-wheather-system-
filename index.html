@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CivicPulse — Urban Waste & Monsoon Flood Early Warning</title>
+<meta name="claude:search" content="CivicPulse is a city portal for reporting waste and drainage problems and getting AI-style monsoon flood risk warnings. Citizens log in to see ward risk and file reports; admins get a live dashboard, daily activity log and weekly report. Dark teal dashboard with charts.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#06141a;--card:rgba(8,28,36,.58);--card2:rgba(255,255,255,.08);--line:rgba(255,255,255,.1);--fg:#e9f5f3;--mute:rgba(233,245,243,.58);--teal:#2dd4bf;--amb:#fbbf24;--red:#f87171;--blue:#60a5fa;--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{background:var(--bg)}html,body{margin:0;color:var(--fg)}body{background:none}
+body{font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
+.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;position:relative;overflow:hidden}
+.pulse{position:absolute;left:-12vmin;bottom:-12vmin;width:70vmin;height:70vmin;pointer-events:none}
+.pulse i{position:absolute;inset:0;border:1.5px solid var(--teal);border-radius:50%;opacity:0;animation:pl 5s linear infinite}
+.pulse i:nth-child(2){animation-delay:1.6s}.pulse i:nth-child(3){animation-delay:3.2s}
+@keyframes pl{0%{transform:scale(.1);opacity:.7}100%{transform:scale(1);opacity:0}}
+.hero{padding:8vh var(--g,5vw);display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative}
+.hero h1{font-size:clamp(46px,7vw,96px);line-height:1;letter-spacing:-.045em}
+.hero p{max-width:46ch;color:var(--mute);font-size:17px;margin:0}
+.hero ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--mute)}
+.hero li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:10px}
+.box{align-self:center;justify-self:center;width:min(420px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative;margin:24px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:999px;padding:4px;margin-bottom:18px}
+.seg button{border:0;background:none;padding:9px;border-radius:999px;font-weight:620;color:var(--mute)}.seg button.on{background:var(--teal);color:#04201c}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.btn{background:var(--teal);color:#04201c;border:0;border-radius:999px;padding:11px 20px;font-weight:700}.btn.o{background:none;color:var(--fg);border:1px solid var(--line)}.btn.s{padding:6px 14px;font-size:13px}
+.full{width:100%;margin-top:18px}
+.demo{margin-top:16px;font-size:12.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:12px}.demo code{color:var(--fg)}
+.err{color:var(--red);font-size:13px;margin-top:10px;min-height:1em}
+.top{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top b{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-right:auto}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--teal)}.chip.a{color:var(--amb)}
+.wrap{display:grid;grid-template-columns:200px 1fr;min-height:calc(100vh - 58px)}
+.side{padding:16px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.side button{text-align:left;background:none;border:0;padding:10px 12px;border-radius:12px;color:var(--mute);font-weight:600}
+.side button:hover{background:var(--card)}.side button.on{background:var(--card2);color:var(--fg)}
+#v{padding:24px;min-width:0}
+#v h2{font-size:30px;margin-bottom:4px}.sub{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.card h3{font-size:18px;margin-bottom:12px}
+.kpi small{color:var(--mute);font-size:13px}.kpi b{display:block;font-size:36px;font-weight:780;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mute);font-weight:560;font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:650;border:1px solid currentColor}
+.Open{color:var(--red)}.In-progress{color:var(--amb)}.Resolved{color:var(--teal)}
+.bar{height:8px;border-radius:8px;background:var(--card2);overflow:hidden}.bar i{display:block;height:100%;border-radius:8px}
+.log{list-style:none;margin:0;padding:0;max-height:520px;overflow:auto}.log li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.log time{color:var(--mute);font-size:12.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.row select{width:auto}
+.big{font-size:72px;font-weight:800;line-height:1}
+.alert{border-left:4px solid var(--c);background:var(--card2);border-radius:10px;padding:11px 14px;margin-bottom:10px}.alert small{color:var(--mute)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:620;z-index:20;animation:tin .3s var(--ease)}@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+.leg{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin-bottom:6px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+svg text{fill:var(--mute);font-size:11px;font-family:inherit}
+@media(max-width:760px){.auth{grid-template-columns:1fr}.hero{padding:7vh 20px 0}.wrap{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.side button{white-space:nowrap}#v{padding:16px}.top{padding:10px 14px}}
+#vid,#shade,#rain{position:fixed;inset:0;width:100%;height:100%}
+#vid{object-fit:cover;z-index:-3}
+#shade{z-index:-2;background:linear-gradient(90deg,rgba(3,10,14,.82),rgba(3,10,14,.36) 55%,rgba(3,10,14,.66));transition:background .6s}
+body.dash #shade{background:rgba(3,11,15,.74)}
+#rain{z-index:-1;pointer-events:none}
+.card,.box{backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.top,.side{background:rgba(4,14,18,.58);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+select option{background:#0d232b;color:#e9f5f3}
+.hero h1,.hero p,.hero li{text-shadow:0 2px 24px rgba(0,0,0,.65)}
+.box{transform:perspective(900px) rotateY(calc(var(--px,0)*6deg)) rotateX(calc(var(--py,0)*-5deg));transition:transform .25s var(--ease);will-change:transform}
+.hero h1{transform:translate3d(calc(var(--px,0)*-14px),calc(var(--py,0)*-10px),0);transition:transform .25s var(--ease)}
+.card{transition:transform .3s var(--ease),border-color .3s}.card:hover{transform:translateY(-3px);border-color:rgba(45,212,191,.4)}
+.m3d{height:340px;border-radius:12px;overflow:hidden;cursor:grab;touch-action:pan-y;margin-bottom:8px}.m3d canvas{display:block;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.box,.hero h1{transform:none}}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script></head>
+<body><video id="vid" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="poster.jpg" src="bg.mp4"></video><div id="shade"></div><canvas id="rain" aria-hidden="true"></canvas><div id="app"></div><div id="tt"></div>
+<script type="module">
+const WARDS=[{n:'Riverside',el:2},{n:'Old Market',el:4},{n:'Lakeview',el:3},{n:'Harbour Road',el:1},{n:'Green Park',el:9},{n:'Hill Crest',el:12},{n:'Tech Park',el:6},{n:'Station Area',el:5}];
+const TYPES=['Overflowing bin','Illegal dumping','Blocked drain','Waterlogging','Fallen tree'];
+const STAT=['Open','In progress','Resolved'],D=864e5,K='cp-v1';
+const $=s=>document.querySelector(s),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>new Date(t).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const day=t=>new Date(t).setHours(0,0,0,0),dl=t=>new Date(t).toLocaleDateString([], {weekday:'short',day:'numeric'});
+const lvl=r=>r<35?['Low','#2dd4bf']:r<60?['Moderate','#fbbf24']:r<80?['High','#fb923c']:['Severe','#f87171'];
+function seed(){let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280,now=Date.now();
+ const users=[{id:1,name:'City Admin',email:'admin@civicpulse.in',pw:'admin123',role:'admin'},{id:2,name:'Asha Rao',email:'citizen@civicpulse.in',pw:'citizen123',role:'citizen',ward:'Riverside'}];
+ const names=['Asha Rao','Ravi Kumar','Meena S','Imran Khan','Priya N','John D'],reports=[],log=[];
+ for(let d=6;d>=0;d--){const n=4+Math.floor(r()*7);for(let k=0;k<n;k++){const t=now-d*D-r()*D*(d?.9:.5),w=WARDS[Math.floor(r()*8)].n,ty=TYPES[Math.floor(r()*5)],nm=names[Math.floor(r()*6)];
+  const st=d>1?(r()<.78?'Resolved':'In progress'):(r()<.3?'Resolved':r()<.55?'In progress':'Open');
+  const rt=st==='Resolved'?Math.min(now-6e4,t+(2+r()*30)*36e5):null;
+  reports.push({id:reports.length+1,uid:2,name:nm,ward:w,type:ty,sev:1+Math.floor(r()*3),desc:ty+' near the main road, needs attention.',status:st,t,rt});
+  log.push({t,who:nm,role:'citizen',text:`Reported ${ty} in ${w}`});if(rt)log.push({t:rt,who:'City Admin',role:'admin',text:`Marked report #${reports.length} as Resolved`})}}
+ const alerts=[{id:1,t:now-2*D,ward:'Harbour Road',level:'High',msg:'Heavy rain expected tonight. Avoid underpasses and move vehicles to higher ground.',by:'City Admin'},{id:2,t:now-5*D,ward:'All wards',level:'Moderate',msg:'Drain-cleaning drive on Sunday. Please keep bins off the pavement.',by:'City Admin'}];
+ alerts.forEach(a=>log.push({t:a.t,who:'City Admin',role:'admin',text:`Issued ${a.level} alert for ${a.ward}`}));
+ for(let i=0;i<9;i++)log.push({t:now-r()*6*D,who:i%3?'City Admin':'Asha Rao',role:i%3?'admin':'citizen',text:'Logged in'});
+ log.sort((a,b)=>b.t-a.t);return{users,reports,log,alerts,rain:70}}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S)S=seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let me=null;try{const id=+sessionStorage.getItem('cp-me');me=S.users.find(u=>u.id===id)||null}catch(e){}
+let tab='home',role='citizen',mode='in',err='',filt='All';
+const addLog=(who,r,text)=>{S.log.unshift({t:Date.now(),who,role:r,text});save()};
+const toast=m=>{$('#tt').innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;setTimeout(()=>$('#tt').innerHTML='',2200)};
+const risk=w=>{const W=WARDS.find(x=>x.n===w),b=S.reports.filter(r=>r.ward===w&&r.status!=='Resolved'&&(r.type==='Blocked drain'||r.type==='Waterlogging')).length;return clamp(Math.round(S.rain/200*50+b*9+(12-W.el)*2.5),0,100)};
+const openB=w=>S.reports.filter(r=>r.ward===w&&r.status!=='Resolved'&&(r.type==='Blocked drain'||r.type==='Waterlogging')).length;
+const tag=s=>`<span class="tag ${s.replace(' ','-')}">${s}</span>`;
+function bars(days,series,h=170){const w=Math.max(320,days.length*52),m=Math.max(1,...series.flatMap(s=>s.v));let o=`<svg viewBox="0 0 ${w} ${h+26}" width="100%" role="img" aria-label="Bar chart">`;
+ days.forEach((d,i)=>{const x=i*(w/days.length)+8,bw=(w/days.length-16)/series.length;series.forEach((s,j)=>{const bh=s.v[i]/m*h;o+=`<rect x="${x+j*bw}" y="${h-bh}" width="${bw-2}" height="${bh}" rx="3" fill="${s.c}"/><text x="${x+j*bw+bw/2-1}" y="${h-bh-4}" text-anchor="middle">${s.v[i]}</text>`});o+=`<text x="${x+(w/days.length-16)/2}" y="${h+16}" text-anchor="middle">${d}</text>`});return o+'</svg>'}
+function wk(){const now=Date.now(),days=[...Array(7)].map((_,i)=>day(now)-(6-i)*D);
+ const nw=days.map(d=>S.reports.filter(r=>day(r.t)===d).length),rs=days.map(d=>S.reports.filter(r=>r.rt&&day(r.rt)===d).length);
+ const inr=S.reports.filter(r=>r.t>=days[0]),tot=inr.length,done=inr.filter(r=>r.status==='Resolved'),
+ avg=done.length?Math.round(done.reduce((a,r)=>a+(r.rt-r.t)/36e5,0)/done.length):0,
+ byT=TYPES.map(t=>[t,inr.filter(r=>r.type===t).length]),byW=WARDS.map(w=>[w.n,inr.filter(r=>r.ward===w.n).length]).sort((a,b)=>b[1]-a[1]),
+ al=S.alerts.filter(a=>a.t>=days[0]).length,top=WARDS.map(w=>[w.n,risk(w.n)]).sort((a,b)=>b[1]-a[1])[0];
+ return{days,nw,rs,tot,done:done.length,rate:tot?Math.round(done.length/tot*100):0,avg,byT,byW,al,top,ev:S.log.filter(l=>l.t>=days[0]).length}}
+function authV(){const a=role==='admin';
+ return`<div class="auth"><div class="pulse"><i></i><i></i><i></i></div><section class="hero"><h1>CivicPulse</h1><p>AI-powered urban waste and monsoon flood early warning, built for city teams and the people who live in the wards.</p><ul><li>Ward-level flood risk that updates with rain and blocked drains</li><li>Report waste and drainage problems in under a minute</li><li>Admins see every action, every day, and a weekly report</li></ul></section>
+ <div class="box"><div class="seg"><button class="${a?'':'on'}" data-role="citizen">Citizen</button><button class="${a?'on':''}" data-role="admin">Admin</button></div>
+ <form id="af"><h2 style="font-size:26px">${a?'Admin sign in':mode==='up'?'Create account':'Citizen sign in'}</h2>
+ ${mode==='up'&&!a?`<label for="nm">Full name</label><input id="nm" required><label for="wd">Your ward</label><select id="wd">${WARDS.map(w=>`<option>${w.n}</option>`).join('')}</select>`:''}
+ <label for="em">Email</label><input id="em" type="email" required autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" required minlength="6" autocomplete="current-password">
+ <div class="err" role="alert">${esc(err)}</div><button class="btn full">${mode==='up'&&!a?'Create account':'Sign in'}</button></form>
+ ${a?'':`<p style="text-align:center;margin:14px 0 0"><button class="btn o s" data-mode="${mode==='up'?'in':'up'}">${mode==='up'?'I already have an account':'New here? Create an account'}</button></p>`}
+</div></div>`}
+function shell(){const ad=me.role==='admin',T=ad?[['home','Overview'],['log','Daily activity'],['reports','All reports'],['wards','Wards & AI risk'],['alerts','Alerts'],['week','Weekly report']]:[['home','My dashboard'],['new','Report an issue'],['mine','My reports']];
+ return`<header class="top"><b>CivicPulse</b><span class="chip ${ad?'a':''}">${ad?'Admin':'Citizen'}</span><span>${esc(me.name)}</span><button class="btn o s" data-act="out">Sign out</button></header>
+ <div class="wrap"><nav class="side" aria-label="Sections">${T.map(([k,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</nav><main id="v">${ad?admin():cit()}</main></div>`}
+const kpi=(l,v,c)=>`<div class="card kpi"><small>${l}</small><b ${c?`style="color:${c}"`:''}>${v}</b></div>`;
+const rtable=(rs,adm)=>`<div class="tw"><table><thead><tr><th>#</th><th>Time</th><th>Ward</th><th>Issue</th><th>Sev</th>${adm?'<th>Reporter</th>':''}<th>Status</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${r.id}</td><td>${fmt(r.t)}</td><td>${esc(r.ward)}</td><td>${esc(r.type)}<br><small style="color:var(--mute)">${esc(r.desc)}</small></td><td>${'●'.repeat(r.sev)}</td>${adm?`<td>${esc(r.name)}</td>`:''}<td>${adm?`<select data-st="${r.id}" aria-label="Status of report ${r.id}">${STAT.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select>`:tag(r.status)}</td></tr>`).join('')||'<tr><td colspan="7">Nothing here yet.</td></tr>'}</tbody></table></div>`;
+const logL=n=>`<ul class="log">${S.log.slice(0,n).map(l=>`<li><time>${fmt(l.t)}</time><span><b>${esc(l.who)}</b> <span class="chip ${l.role==='admin'?'a':''}">${l.role}</span> ${esc(l.text)}</span></li>`).join('')}</ul>`;
+function admin(){const now=Date.now(),t0=day(now),w=wk();
+ if(tab==='home'){const td=S.reports.filter(r=>r.t>=t0),top=WARDS.map(x=>[x.n,risk(x.n)]).sort((a,b)=>b[1]-a[1]);
+  return`<h2>Overview</h2><p class="sub">${new Date().toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'})}</p>
+  <div class="grid g4">${kpi('Reports today',td.length)}${kpi('Open now',S.reports.filter(r=>r.status==='Open').length,'var(--red)')}${kpi('Resolved today',S.reports.filter(r=>r.rt&&r.rt>=t0).length,'var(--teal)')}${kpi('Alerts in 24h',S.alerts.filter(a=>a.t>now-D).length,'var(--amb)')}${kpi('Highest ward risk',top[0][1],lvl(top[0][1])[1])}${kpi('Citizens',S.users.filter(u=>u.role==='citizen').length)}</div>
+  <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Reports, last 7 days</h3><div class="leg"><span><i style="background:var(--blue)"></i>New</span><span><i style="background:var(--teal)"></i>Resolved</span></div>${bars(w.days.map(dl),[{v:w.nw,c:'#60a5fa'},{v:w.rs,c:'#2dd4bf'}])}</div>
+  <div class="card"><h3>Ward flood risk now</h3>${top.slice(0,6).map(([n,r])=>`<div style="margin-bottom:11px"><div class="row" style="margin:0 0 4px;justify-content:space-between"><span>${n}</span><span style="color:${lvl(r)[1]}">${lvl(r)[0]} · ${r}</span></div><div class="bar"><i style="width:${r}%;background:${lvl(r)[1]}"></i></div></div>`).join('')}</div>
+  <div class="card" style="grid-column:1/-1"><h3>Ward flood risk in 3D</h3><div class="m3d" id="m3d" role="img" aria-label="3D model of ward flood risk. Column height is risk and the water level follows the rainfall forecast."></div><small style="color:var(--mute)">Drag to rotate. Column height is risk; the water rises with the rainfall forecast.</small></div><div class="card" style="grid-column:1/-1"><h3>Today’s activity</h3>${logL(8)}</div></div>`}
+ if(tab==='log')return`<h2>Daily activity</h2><p class="sub">Every login, report, status change and alert, newest first.</p><div class="card">${logL(300)}</div>`;
+ if(tab==='reports'){const rs=S.reports.filter(r=>filt==='All'||r.status===filt).sort((a,b)=>b.t-a.t);return`<h2>All reports</h2><p class="sub">Change a status and it is logged and visible to the citizen.</p><div class="row"><select id="flt" aria-label="Filter">${['All',...STAT].map(s=>`<option ${s===filt?'selected':''}>${s}</option>`).join('')}</select><span class="sub" style="margin:0">${rs.length} shown</span></div><div class="card">${rtable(rs,1)}</div>`}
+ if(tab==='wards')return`<h2>Wards & AI risk</h2><p class="sub">The risk model combines forecast rain, unresolved drain and waterlogging reports, and ward elevation. In this demo the rainfall feed is set by hand.</p>
+  <div class="card" style="margin-bottom:14px"><h3>Rainfall forecast, next 24h: <span id="rv">${S.rain}</span> mm</h3><input type="range" id="rain" min="0" max="200" value="${S.rain}" aria-label="Rainfall forecast in millimetres"></div>
+  <div class="card" style="grid-column:1/-1"><h3>Ward flood risk in 3D</h3><div class="m3d" id="m3d" role="img" aria-label="3D model of ward flood risk. Column height is risk and the water level follows the rainfall forecast."></div><small style="color:var(--mute)">Drag to rotate. Column height is risk; the water rises with the rainfall forecast.</small></div><div class="card" style="margin-top:14px"><div class="tw"><table><thead><tr><th>Ward</th><th>Elevation (m)</th><th>Open drain issues</th><th>Risk</th><th></th></tr></thead><tbody>${WARDS.map(x=>{const r=risk(x.n),l=lvl(r);return`<tr><td>${x.n}</td><td>${x.el}</td><td>${openB(x.n)}</td><td style="min-width:140px"><div class="bar"><i style="width:${r}%;background:${l[1]}"></i></div></td><td style="color:${l[1]};white-space:nowrap">${l[0]} · ${r}</td></tr>`}).join('')}</tbody></table></div></div>`;
+ if(tab==='alerts')return`<h2>Alerts</h2><p class="sub">Alerts show on the dashboard of every citizen in that ward.</p><div class="grid g2"><form class="card" id="alf"><h3>Issue an alert</h3><label for="aw">Ward</label><select id="aw"><option>All wards</option>${WARDS.map(x=>`<option>${x.n}</option>`).join('')}</select><label for="al">Level</label><select id="al"><option>Low</option><option>Moderate</option><option selected>High</option><option>Severe</option></select><label for="am">Message</label><textarea id="am" required></textarea><button class="btn full">Send alert</button></form><div class="card"><h3>Sent alerts</h3>${S.alerts.map(alertH).join('')}</div></div>`;
+ if(tab==='week'){return`<h2>Weekly report</h2><p class="sub">${dl(w.days[0])} to ${dl(w.days[6])}</p><div class="grid g4">${kpi('New reports',w.tot)}${kpi('Resolved',w.done,'var(--teal)')}${kpi('Resolution rate',w.rate+'%')}${kpi('Avg. fix time',w.avg+' h')}${kpi('Alerts issued',w.al,'var(--amb)')}${kpi('Logged actions',w.ev)}</div>
+  <div class="grid g2" style="margin-top:14px"><div class="card"><h3>New vs resolved per day</h3>${bars(w.days.map(dl),[{v:w.nw,c:'#60a5fa'},{v:w.rs,c:'#2dd4bf'}])}</div>
+  <div class="card"><h3>By issue type</h3>${w.byT.map(([n,v])=>`<div style="margin-bottom:10px"><div class="row" style="margin:0 0 4px;justify-content:space-between"><span>${n}</span><span>${v}</span></div><div class="bar"><i style="width:${v/Math.max(1,...w.byT.map(x=>x[1]))*100}%;background:var(--blue)"></i></div></div>`).join('')}</div>
+  <div class="card"><h3>Busiest wards</h3>${w.byW.slice(0,5).map(([n,v],i)=>`<div class="row" style="margin:0 0 8px;justify-content:space-between"><span>${i+1}. ${n}</span><b>${v}</b></div>`).join('')}<p class="sub" style="margin-top:14px">Highest flood risk now: <b style="color:${lvl(w.top[1])[1]}">${w.top[0]} (${w.top[1]})</b></p></div>
+  <div class="card"><h3>Summary</h3><p id="sum" style="margin-top:0;color:var(--mute)">${esc(sumTxt(w))}</p><button class="btn s" data-act="copy">Copy summary</button></div></div>`}
+ return''}
+const sumTxt=w=>`CivicPulse weekly report, ${dl(w.days[0])} to ${dl(w.days[6])}: ${w.tot} reports received, ${w.done} resolved (${w.rate}%), average fix time ${w.avg} hours. ${w.al} alerts issued. Busiest ward: ${w.byW[0][0]} (${w.byW[0][1]} reports). Highest flood risk now: ${w.top[0]} (${w.top[1]}).`;
+const alertH=a=>`<div class="alert" style="--c:${lvl(a.level==='Low'?10:a.level==='Moderate'?50:a.level==='High'?70:90)[1]}"><b>${a.level} · ${esc(a.ward)}</b><br>${esc(a.msg)}<br><small>${fmt(a.t)} by ${esc(a.by)}</small></div>`;
+function cit(){const mine=S.reports.filter(r=>r.uid===me.id).sort((a,b)=>b.t-a.t);
+ if(tab==='home'){const r=risk(me.ward),l=lvl(r),al=S.alerts.filter(a=>a.ward===me.ward||a.ward==='All wards').slice(0,4);
+  const hrs=[...Array(24)].map((_,i)=>Math.round(S.rain/24*(1+Math.sin(i/24*Math.PI*2-1.2))*1.1));
+  const tips={Low:'No action needed. Keep bins covered and off drains.',Moderate:'Clear leaves near drains outside your home and keep phones charged.',High:'Move vehicles and valuables to higher ground. Avoid underpasses.',Severe:'Stay indoors and avoid travel. Follow local emergency instructions.'}[l[0]];
+  return`<h2>Hello, ${esc(me.name.split(' ')[0])}</h2><p class="sub">Flood outlook for your ward</p><div class="row"><label for="mw" style="margin:0">Ward</label><select id="mw">${WARDS.map(w=>`<option ${w.n===me.ward?'selected':''}>${w.n}</option>`).join('')}</select></div>
+  <div class="grid g2"><div class="card"><h3>${esc(me.ward)} flood risk</h3><div class="big" style="color:${l[1]}">${r}</div><div class="bar" style="margin:12px 0"><i style="width:${r}%;background:${l[1]}"></i></div><b style="color:${l[1]}">${l[0]}</b><p style="color:var(--mute)">${tips}</p></div>
+  <div class="card"><h3>Rain forecast, next 24h (mm/h)</h3>${bars([...Array(24)].map((_,i)=>i%4?'':i+'h'),[{v:hrs.map(x=>Math.max(0,x)),c:'#60a5fa'}],120)}</div>
+  <div class="card" style="grid-column:1/-1"><h3>Ward flood risk in 3D</h3><div class="m3d" id="m3d" role="img" aria-label="3D model of ward flood risk. Column height is risk and the water level follows the rainfall forecast."></div><small style="color:var(--mute)">Drag to rotate. Column height is risk; the water rises with the rainfall forecast.</small></div><div class="card"><h3>Alerts</h3>${al.map(alertH).join('')||'<p class="sub">No alerts for your ward.</p>'}</div>
+  <div class="card"><h3>Your reports</h3><div class="grid g4" style="grid-template-columns:repeat(3,1fr)">${STAT.map(s=>`<div><small style="color:var(--mute)">${s}</small><div class="big" style="font-size:40px">${mine.filter(x=>x.status===s).length}</div></div>`).join('')}</div><p style="margin-top:14px"><button class="btn s" data-tab="new">Report an issue</button></p></div></div>`}
+ if(tab==='new')return`<h2>Report an issue</h2><p class="sub">Blocked drains and waterlogging raise your ward’s flood risk, so please report them early.</p><form class="card" id="rf" style="max-width:560px"><label for="rw">Ward</label><select id="rw">${WARDS.map(w=>`<option ${w.n===me.ward?'selected':''}>${w.n}</option>`).join('')}</select><label for="rt">Issue type</label><select id="rt">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select><label for="rs">Severity</label><select id="rs"><option value="1">Minor</option><option value="2" selected>Serious</option><option value="3">Urgent</option></select><label for="rd">What did you see?</label><textarea id="rd" required></textarea><button class="btn full">Submit report</button></form>`;
+ return`<h2>My reports</h2><p class="sub">Status updates from the city team appear here.</p><div class="card">${rtable(mine,0)}</div>`}
+function render(){document.body.classList.toggle('dash',!!me);$('#app').innerHTML=me?shell():authV();mountModel()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.role){role=b.dataset.role;mode='in';err='';render()}
+ else if(b.dataset.mode){mode=b.dataset.mode;err='';render()}
+ else if(b.dataset.tab){tab=b.dataset.tab;render()}
+ else if(b.dataset.act==='out'){addLog(me.name,me.role,'Signed out');me=null;try{sessionStorage.removeItem('cp-me')}catch(x){}tab='home';render()}
+ else if(b.dataset.act==='copy'){navigator.clipboard.writeText($('#sum').textContent).then(()=>toast('Summary copied'),()=>toast('Select the text to copy it'))}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
+ if(f==='af'){const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value;
+  if(mode==='up'&&role==='citizen'){if(S.users.some(u=>u.email===em)){err='That email is already registered.';return render()}
+   const u={id:Date.now(),name:$('#nm').value.trim(),email:em,pw,role:'citizen',ward:$('#wd').value};S.users.push(u);me=u;addLog(u.name,'citizen','Created an account')}
+  else{const u=S.users.find(x=>x.email===em&&x.pw===pw&&x.role===role);if(!u){err=role==='admin'?'Admin email or password is wrong.':'Email or password is wrong.';return render()}me=u;addLog(u.name,u.role,'Logged in')}
+  err='';tab='home';try{sessionStorage.setItem('cp-me',me.id)}catch(x){}render()}
+ if(f==='rf'){const w=$('#rw').value,t=$('#rt').value;S.reports.push({id:S.reports.length+1,uid:me.id,name:me.name,ward:w,type:t,sev:+$('#rs').value,desc:$('#rd').value.trim(),status:'Open',t:Date.now(),rt:null});addLog(me.name,'citizen',`Reported ${t} in ${w}`);tab='mine';render();toast('Report sent. Thank you.')}
+ if(f==='alf'){const a={id:S.alerts.length+1,t:Date.now(),ward:$('#aw').value,level:$('#al').value,msg:$('#am').value.trim(),by:me.name};S.alerts.unshift(a);addLog(me.name,'admin',`Issued ${a.level} alert for ${a.ward}`);render();toast('Alert sent')}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.st){const r=S.reports.find(x=>x.id===+t.dataset.st);r.status=t.value;r.rt=t.value==='Resolved'?Date.now():null;addLog(me.name,'admin',`Marked report #${r.id} as ${t.value}`);render();toast('Status updated')}
+ if(t.id==='flt'){filt=t.value;render()}
+ if(t.id==='mw'){me.ward=t.value;const u=S.users.find(x=>x.id===me.id);u.ward=t.value;save();render()}
+ if(t.id==='rain'){addLog(me.name,'admin',`Set rainfall forecast to ${S.rain} mm`);render()}});
+document.addEventListener('input',e=>{if(e.target.id==='rain'){S.rain=+e.target.value;$('#rv').textContent=S.rain;save()}});
+let T=null,mod=null,mx=0,my=0;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,vid=$('#vid');
+if(RM)vid.pause();else vid.play().catch(()=>{});
+document.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;const s=document.documentElement.style;s.setProperty('--px',mx.toFixed(3));s.setProperty('--py',my.toFixed(3))});
+function mountModel(){if(mod){mod.r.dispose();mod=null}const el=$('#m3d');if(!el||!T)return;
+ const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.75));el.appendChild(r.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,60);
+ sc.add(new T.AmbientLight(0xffffff,.9));const dl=new T.DirectionalLight(0xffffff,1.6);dl.position.set(4,8,5);sc.add(dl);
+ const g=new T.Group();sc.add(g);
+ const gnd=new T.Mesh(new T.BoxGeometry(9.6,.1,5.4),new T.MeshStandardMaterial({color:0x14303a}));gnd.position.y=-.05;g.add(gnd);
+ const water=new T.Mesh(new T.BoxGeometry(9.6,.04,5.4),new T.MeshStandardMaterial({color:0x3b9cff,transparent:true,opacity:.4,roughness:.2}));g.add(water);
+ const cols=WARDS.map((w,i)=>{const x=(i%4-1.5)*2.3,z=(Math.floor(i/4)-.5)*2.4,bh=.15+w.el*.1;
+  const base=new T.Mesh(new T.BoxGeometry(1.7,bh,1.7),new T.MeshStandardMaterial({color:0x2a4a57}));base.position.set(x,bh/2,z);g.add(base);
+  const col=new T.Mesh(new T.BoxGeometry(.9,1,.9),new T.MeshStandardMaterial({color:0x2dd4bf}));col.position.set(x,0,z);g.add(col);
+  const cn=document.createElement('canvas');cn.width=256;cn.height=64;const c2=cn.getContext('2d');c2.font='700 32px Inter,system-ui,sans-serif';c2.fillStyle='#fff';c2.textAlign='center';c2.fillText(w.n,128,44);
+  const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cn),transparent:true,depthTest:false}));sp.scale.set(2,.5,1);sp.position.set(x,2,z);g.add(sp);
+  return{w,bh,col,sp,h:.3}});
+ const st={rx:.62,ry:.5,drag:false,lx:0,ly:0};
+ el.addEventListener('pointerdown',e=>{st.drag=true;st.lx=e.clientX;st.ly=e.clientY;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!st.drag)return;st.ry+=(e.clientX-st.lx)*.01;st.rx=clamp(st.rx+(e.clientY-st.ly)*.006,.15,1.2);st.lx=e.clientX;st.ly=e.clientY});
+ const up=()=>st.drag=false;el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ mod={r,sc,cam,g,water,cols,el,st,w:0,h:0}}
+function init3d(){
+ const cv=$('#rain'),r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(60,1,.1,100);cam.position.z=6;
+ const NR=1400,pos=new Float32Array(NR*6),Y=new Float32Array(NR),L=new Float32Array(NR),SP=new Float32Array(NR);
+ for(let i=0;i<NR;i++){const x=(Math.random()-.5)*34,z=(Math.random()-.5)*20-2;Y[i]=Math.random()*18-9;L[i]=.35+Math.random()*.5;SP[i]=.7+Math.random()*.6;pos[i*6]=x;pos[i*6+2]=z;pos[i*6+3]=x+L[i]*.12;pos[i*6+5]=z}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));
+ const mat=new T.LineBasicMaterial({color:0xbfe8ff,transparent:true,opacity:.3});sc.add(new T.LineSegments(geo,mat));
+ const size=()=>{r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+ let last=performance.now();
+ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;if(document.hidden)return;
+  const k=clamp(.2+S.rain/200*.8,.2,1),n=Math.floor(NR*k),sf=RM?0:9+k*16;geo.setDrawRange(0,n*2);mat.opacity=.16+k*.3;
+  for(let i=0;i<n;i++){let y=Y[i]-SP[i]*sf*dt;if(y<-9)y+=18;Y[i]=y;pos[i*6+1]=y;pos[i*6+4]=y+L[i]}
+  geo.attributes.position.needsUpdate=true;cam.position.x+=(mx*.8-cam.position.x)*.05;cam.position.y+=(-my*.5-cam.position.y)*.05;cam.lookAt(0,0,0);r.render(sc,cam);
+  const m=mod;if(m&&m.el.isConnected){const w=m.el.clientWidth,h=m.el.clientHeight;if(w&&(m.w!==w||m.h!==h)){m.r.setSize(w,h,false);m.cam.aspect=w/h;m.cam.updateProjectionMatrix();m.w=w;m.h=h}
+   if(!m.st.drag&&!RM)m.st.ry+=dt*.12;m.g.rotation.y=m.st.ry;m.cam.position.set(0,Math.sin(m.st.rx)*11,Math.cos(m.st.rx)*11);m.cam.lookAt(0,.8,0);
+   m.water.position.y=.1+S.rain/200*1.3+Math.sin(t/700)*.02;
+   m.cols.forEach(c=>{const rk=risk(c.w.n),tg=rk/100*2.4+.15;c.h+=(tg-c.h)*.12;c.col.scale.y=c.h;c.col.position.y=c.bh+c.h/2;c.col.material.color.set(lvl(rk)[1]);c.sp.position.y=c.bh+c.h+.45});
+   m.r.render(m.sc,m.cam)}}
+ requestAnimationFrame(loop)}
+render();
+import('three').then(m=>{T=m;init3d();mountModel()}).catch(()=>{});
+</script></body></html>
