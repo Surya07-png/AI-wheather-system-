@@ -1,4 +1,4 @@
-# Dependencies and build output
+﻿# Dependencies and build output
 node_modules/
 dist/
 coverage/
@@ -7,10 +7,12 @@ coverage/
 .env
 .env.*
 !.env.example
+backend/surya.txt
 
 # Runtime data
 **/uploads/
 **/uploads-test/
+**/exports/
 **/*.db
 **/*.db-journal
 **/*.log
@@ -20,3 +22,7 @@ coverage/
 Thumbs.db
 .idea/
 .vscode/
+
+# Old local demo pages (keep local copies, do not track)
+civicpulse.html
+index.html

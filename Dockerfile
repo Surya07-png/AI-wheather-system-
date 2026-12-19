@@ -1,4 +1,4 @@
-# Build context is the repository root (see docker-compose.yml).
+﻿# Build context is the repository root (see docker-compose.yml).
 # The backend container also serves the static frontend from /app/frontend.
 FROM node:20-bookworm-slim
 
@@ -24,12 +24,14 @@ ENV DATABASE_URL=${DATABASE_URL}
 
 RUN npm run prisma:generate:pg \
  && npm run build \
+ && chmod +x /app/backend/docker-entrypoint.sh \
  && mkdir -p /app/backend/uploads /app/frontend \
  && chown -R node:node /app
 
-USER node
-
 EXPOSE 4000
 
+# Start as root only so the entrypoint can fix ownership on a mounted volume,
+# then it drops privileges and execs the app as the non-root "node" user.
+ENTRYPOINT ["sh", "/app/backend/docker-entrypoint.sh"]
 # Migrations and the idempotent seed run before the API starts.
 CMD ["sh", "-c", "npm run prisma:migrate:deploy && npm run db:seed && node dist/server.js"]
